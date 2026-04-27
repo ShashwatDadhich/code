@@ -26,6 +26,28 @@ flowchart LR
     Intervention --> TeacherUI
 ```
 
+## Interaction Flow
+
+```mermaid
+sequenceDiagram
+    participant Student as Student
+    participant Web as Next.js Student UI
+    participant Go as Go API Server
+    participant AI as Python FastAPI + LLM Agents
+    participant Teacher as Next.js Teacher UI
+    participant Notebook as Jupyter Notebook / JupyterLab
+
+    Student->>Web: Code, run, and request help
+    Web->>Go: Send session event and code state
+    Notebook->>Web: Notebook/module updates
+    Go->>AI: Forward activity for analysis
+    AI-->>Go: Hint, risk signal, or recommendation
+    Go-->>Web: Deliver intervention to student
+    Go-->>Teacher: Stream live classroom context
+    Teacher->>Go: Approve, annotate, or intervene
+    Go-->>Web: Push teacher action back to student
+```
+
 ## Responsibilities
 
 ### Next.js Frontends

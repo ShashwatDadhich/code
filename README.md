@@ -33,6 +33,13 @@ This platform combines four coordinated layers:
 - [Architecture Overview](ARCHITECTURE.md)
 - `README.md` - product overview and stack summary
 
+## Scaffold Layout
+
+- `apps/web` - Next.js + React + Tailwind student and teacher experience
+- `services/go-server` - Go API gateway for session and real-time message passing
+- `services/analytics` - Python FastAPI analytics and LLM agent service
+- `notebooks` - Jupyter notebook and JupyterLab extension workspace
+
 ## Next Steps
 
 - Define session, student, and teacher data models.
